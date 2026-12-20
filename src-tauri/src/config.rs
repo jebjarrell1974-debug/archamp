@@ -28,6 +28,9 @@ pub struct Config {
     pub double_size: bool,
     #[serde(default = "default_volume")]
     pub volume: u8,
+    /// Milkdrop visualizer window open.
+    #[serde(default)]
+    pub visualizer: bool,
 }
 
 fn default_skin() -> String {
@@ -65,6 +68,7 @@ impl Default for Config {
             skin: default_skin(),
             double_size: false,
             volume: default_volume(),
+            visualizer: false,
         }
     }
 }

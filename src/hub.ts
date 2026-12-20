@@ -6,7 +6,8 @@ import { fill as setKids, h, toast } from "./dom";
 import { SOURCES } from "./sources";
 import type { App } from "./main";
 
-type Tab = "library" | "radio" | "friends" | "skins" | "more";
+export type HubTab = "library" | "radio" | "friends" | "skins" | "more";
+type Tab = HubTab;
 const TABS: [Tab, string][] = [
   ["library", "Library"],
   ["radio", "Radio"],
@@ -16,7 +17,7 @@ const TABS: [Tab, string][] = [
 ];
 const MAX_ROWS = 400;
 
-export function renderHub(root: HTMLElement, app: App) {
+export function renderHub(root: HTMLElement, app: App): (t: HubTab) => void {
   let tab: Tab = "library";
   let library: MediaItem[] | null = null;
   let libFilter = "";
@@ -25,7 +26,12 @@ export function renderHub(root: HTMLElement, app: App) {
   const body = h("div.hub-body");
   const tabs = h("nav.tabs");
   const now = h("div.nowplaying", {}, "Nothing playing");
-  root.replaceChildren(h("div.hub-head", {}, h("div.brand", {}, "ARCH", h("span", {}, "AMP")), now), tabs, body);
+  root.replaceChildren(
+    h("div.hub-head", {},
+      h("div.brand-row", {}, h("div.brand", {}, "ARCH", h("span", {}, "AMP")),
+        h("button.x.hub-close", { title: "Hide the hub (just the player)", onclick: () => app.hideHub() }, "×")),
+      now),
+    tabs, body);
 
   app.onChange.push(() => {
     now.textContent = app.nowPlayingText || "Nothing playing";
@@ -325,5 +331,6 @@ export function renderHub(root: HTMLElement, app: App) {
 
   draw();
   rescan();
+  return (t: HubTab) => { tab = t; draw(); };
 }
 

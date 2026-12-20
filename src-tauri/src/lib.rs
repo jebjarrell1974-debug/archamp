@@ -1,5 +1,6 @@
 //! ArchAmp backend: config, library scan, local media server, skins, radio, Omarchy theme.
 pub mod config;
+pub mod hyprland;
 pub mod icy;
 pub mod library;
 pub mod museum;
@@ -107,6 +108,46 @@ async fn radio_search(st: State<'_, AppState>, query: String) -> CmdResult<Vec<r
     radio::search(&st.http, &query).await.map_err(err)
 }
 
+/// Size the window to fit the player (and hub, when open).
+#[tauri::command]
+fn fit_window(window: tauri::WebviewWindow, w: u32, h: u32) -> CmdResult<()> {
+    if std::env::var_os("ARCHAMP_DEBUG").is_some() {
+        eprintln!("archamp: fit {w}x{h}");
+    }
+    let _ = window.set_size(tauri::LogicalSize::new(w, h));
+    if hyprland::active() {
+        hyprland::resize(w, h)?;
+    }
+    Ok(())
+}
+
+#[derive(Serialize)]
+struct WmInfo {
+    hyprland: bool,
+    pinned: bool,
+}
+
+#[tauri::command]
+fn wm_info() -> WmInfo {
+    let hyprland = hyprland::active();
+    WmInfo { hyprland, pinned: hyprland && hyprland::is_pinned() }
+}
+
+#[tauri::command]
+fn toggle_pin() -> CmdResult<bool> {
+    if !hyprland::active() {
+        return Err("Showing on every workspace needs Hyprland".into());
+    }
+    hyprland::toggle_pin()
+}
+
+#[tauri::command]
+fn log(msg: String) {
+    if std::env::var_os("ARCHAMP_DEBUG").is_some() {
+        eprintln!("archamp(js): {msg}");
+    }
+}
+
 #[tauri::command]
 fn quit(app: tauri::AppHandle) {
     video::stop();
@@ -148,6 +189,10 @@ pub fn run() {
             import_skin,
             delete_skin,
             radio_search,
+            fit_window,
+            wm_info,
+            toggle_pin,
+            log,
             quit
         ])
         .run(tauri::generate_context!())

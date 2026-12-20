@@ -10,6 +10,7 @@ export interface Config {
   skin: string;
   double_size: boolean;
   volume: number;
+  visualizer: boolean;
 }
 export interface MediaItem { path: string; name: string; folder: string; kind: "audio" | "video" }
 export interface MuseumSkin { md5: string; filename: string; download_url: string; screenshot_url: string | null }
@@ -48,5 +49,9 @@ export const api = {
   importSkin: (path: string) => invoke<string>("import_skin", { path }),
   deleteSkin: (file: string) => invoke<void>("delete_skin", { file }),
   radioSearch: (query: string) => invoke<FoundStation[]>("radio_search", { query }),
+  fitWindow: (w: number, h: number) => invoke<void>("fit_window", { w: Math.ceil(w), h: Math.ceil(h) }),
+  wmInfo: () => invoke<{ hyprland: boolean; pinned: boolean }>("wm_info"),
+  togglePin: () => invoke<boolean>("toggle_pin"),
+  log: (msg: string) => invoke<void>("log", { msg }),
   quit: () => invoke<void>("quit"),
 };

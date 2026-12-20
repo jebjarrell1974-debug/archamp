@@ -1,6 +1,6 @@
 [package]
 name = "archamp"
-version = "0.1.0"
+version = "0.2.0"
 description = "ArchAmp - a skinnable Winamp-style media player for Omarchy"
 edition = "2021"
 license = "MIT"

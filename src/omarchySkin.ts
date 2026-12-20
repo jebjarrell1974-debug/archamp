@@ -9,7 +9,9 @@ let lastUrl: string | null = null;
 
 async function decodeBmp(bytes: Uint8Array): Promise<ImageData> {
   const bitmap = await createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "image/bmp" }));
-  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
   ctx.drawImage(bitmap, 0, 0);
   return ctx.getImageData(0, 0, bitmap.width, bitmap.height);

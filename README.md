@@ -34,9 +34,15 @@ launcher entry. Then press `Super + Space` and type **ArchAmp**.
 
 Prefer pacman? `cd packaging && makepkg -si`.
 
-## Using it
+## Using it (v0.2)
 
-- **Hub panel (right side)**: Library, Radio, Friends, Skins, Sources. `☰` in the title bar hides it for a pure Winamp look.
+- **The player floats on its own.** ArchAmp opens as just the Winamp windows, with no app frame around them. Drag any Winamp title bar to move it anywhere, on top of whatever you're working on. On Hyprland it switches itself to floating and sizes itself to fit the player.
+- **Right-click anywhere on the player** (or click the logo, top-left) for the ArchAmp menu: play files, library, radio, friends, **Skins** (a searchable list with previews of your skins plus the Skin Museum), next and previous skin, **Visualizer (Milkdrop)**, equalizer, playlist, double size, **Show on every workspace**, and the hub panel.
+- `Ctrl+]` and `Ctrl+[` flip to the next and previous skin.
+- To move it to another workspace, use Omarchy's usual `Super + Shift + 1…9`, or tick *Show on every workspace* so it follows you.
+
+
+- **Hub panel**: Library, Radio, Friends, Skins, Sources. It opens beside the player from the menu; `×` closes it again.
 - **Double-click** any row to play it. Videos open in mpv.
 - **Skins tab**: *Omarchy Match* follows your theme; *Classic Winamp* is the original; everything you install from the Museum appears under *Your skins*. Skins also show in Webamp's own right-click menu → Skins.
 - **Friends tab**: paste the stream URL your friend gives you (for example `http://their-host:8000/live`). *Copy share code* puts your whole list on the clipboard so they can *Paste share code* on their side.
@@ -44,14 +50,6 @@ Prefer pacman? `cd packaging && makepkg -si`.
 
 Settings live in `~/.config/archamp/config.json`; skins in `~/.local/share/archamp/skins/`.
 
-### Hyprland tip
-
-To make ArchAmp float like the real thing, add to `~/.config/hypr/hyprland.conf`:
-
-```
-windowrulev2 = float, class:^(archamp)$
-windowrulev2 = size 1180 720, class:^(archamp)$
-```
 
 ## How it's built
 

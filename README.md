@@ -5,6 +5,8 @@ your local music and video, internet radio, and your friends' self-hosted statio
 all in one window. It can look like 1999 Winamp or match your Omarchy theme and
 recolour itself live when you switch themes.
 
+![ArchAmp on Tokyo Night](docs/tokyo-night-playing.png)
+
 ## What's in v0.1
 
 | Feature | How it works |

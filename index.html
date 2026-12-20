@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArchAmp</title>
+  </head>
+  <body>
+    <header class="titlebar" data-tauri-drag-region>
+      <span class="title" data-tauri-drag-region>ArchAmp</span>
+      <span class="spacer" data-tauri-drag-region></span>
+      <button id="btn-hub" title="Show or hide the hub">☰</button>
+      <button id="btn-min" title="Minimize">–</button>
+      <button id="btn-close" title="Quit">×</button>
+    </header>
+    <main>
+      <div id="stage"></div>
+      <aside id="hub"></aside>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

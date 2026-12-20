@@ -1,0 +1,27 @@
+{
+  "name": "archamp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ArchAmp - a skinnable Winamp-style media player for Omarchy",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "jszip": "^3.10.1",
+    "webamp": "2.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "typescript": "^5",
+    "vite": "^6",
+    "vitest": "^3"
+  }
+}

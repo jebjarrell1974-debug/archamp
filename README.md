@@ -44,7 +44,10 @@ Prefer pacman? `cd packaging && makepkg -si`.
 
 - **Hub panel**: Library, Radio, Friends, Skins, Sources. It opens beside the player from the menu; `×` closes it again.
 - **Double-click** any row to play it. Videos open in mpv.
-- **Skins tab**: *Omarchy Match* follows your theme; *Classic Winamp* is the original; everything you install from the Museum appears under *Your skins*. Skins also show in Webamp's own right-click menu → Skins.
+- **Skins tab**: *Omarchy Match* follows your theme; *Classic Winamp* is the original; everything you install from the Museum appears under *Your skins*. Two ArchAmp originals ship built in: **Kyber Cypher Omarchy v1** (void, violet, terminal green) and **PANDA DJs v1** (black, white and hot pink, with a pixel panda). Rebuild them with `python3 tools/make_skins.py`.
+
+![Original skins](docs/original-skins-v1.png)
+ Skins also show in Webamp's own right-click menu → Skins.
 - **Friends tab**: paste the stream URL your friend gives you (for example `http://their-host:8000/live`). *Copy share code* puts your whole list on the clipboard so they can *Paste share code* on their side.
 - Winamp hotkeys work (`X` play, `C` pause, `V` stop, `B` next, `Z` previous).
 

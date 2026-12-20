@@ -5,6 +5,7 @@ import { api, fileUrl, type MediaItem, type MuseumSkin, type Station } from "./a
 import { fill as setKids, h, toast } from "./dom";
 import { SOURCES } from "./sources";
 import type { App } from "./main";
+import { ORIGINAL_SKINS } from "./skins";
 
 export type HubTab = "library" | "radio" | "friends" | "skins" | "more";
 type Tab = HubTab;
@@ -262,6 +263,7 @@ export function renderHub(root: HTMLElement, app: App): (t: HubTab) => void {
       h("h3", {}, "Built in"),
       h("div.skin-grid.builtin", {},
         skinCard("Omarchy Match", "omarchy", t ? `Follows your theme: ${t.name}` : "Omarchy not detected, using classic colours", swatches),
+        ...ORIGINAL_SKINS.map((s) => skinCard(s.name, s.id, s.note)),
         skinCard("Classic Winamp", "base", "The original base skin, v2.91"),
       ),
     );

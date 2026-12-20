@@ -4,6 +4,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { api, type MuseumSkin } from "./api";
 import { h, toast } from "./dom";
 import type { App } from "./main";
+import { ORIGINAL_SKINS } from "./skins";
 
 const AUDIO = ["mp3", "flac", "ogg", "oga", "opus", "m4a", "aac", "wav", "aiff", "aif", "wma", "mka"];
 const VIDEO = ["mp4", "mkv", "webm", "avi", "mov", "m4v", "wmv", "flv", "ts", "mpg", "mpeg", "ogv"];
@@ -12,7 +13,7 @@ const MENU_W = 250, SKINS_W = 300, MENU_H = 470;
 let museumCache: MuseumSkin[] | null = null;
 
 export function skinOrder(app: App): string[] {
-  return ["omarchy", "base", ...app.installed.map((s) => s.file)];
+  return ["omarchy", ...ORIGINAL_SKINS.map((s) => s.id), "base", ...app.installed.map((s) => s.file)];
 }
 
 export async function nextSkin(app: App, dir = 1) {
@@ -26,6 +27,8 @@ export async function nextSkin(app: App, dir = 1) {
 function skinLabel(app: App, id: string) {
   if (id === "omarchy") return "Omarchy Match";
   if (id === "base") return "Classic Winamp";
+  const original = ORIGINAL_SKINS.find((s) => s.id === id);
+  if (original) return original.name;
   return app.installed.find((s) => s.file === id)?.name ?? id;
 }
 
@@ -137,6 +140,7 @@ export function openMenu(app: App, x: number, y: number) {
     const kids: (Node | null)[] = [
       h("div.group", {}, "Built in"),
       match("Omarchy Match") ? row("Omarchy Match", "omarchy", app.theme?.name ?? "") : null,
+      ...ORIGINAL_SKINS.filter((s) => match(s.name)).map((s) => row(s.name, s.id, "original")),
       match("Classic Winamp") ? row("Classic Winamp", "base", "2.91") : null,
       h("div.group", {}, `Your skins (${app.installed.length})`),
       ...app.installed.filter((s) => match(s.name)).map((s) => row(s.name, s.file)),

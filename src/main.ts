@@ -10,6 +10,7 @@ import { toast } from "./dom";
 import "./styles.css";
 
 export const BASE_SKIN_URL = "/skins/base-2.91.wsz";
+import { ORIGINAL_SKINS, isBuiltinSkin } from "./skins";
 const HUB_WIDTH = 440;
 const HUB_MIN_HEIGHT = 620;
 
@@ -48,6 +49,8 @@ function applyHubTheme(theme: OmarchyTheme | null) {
 async function skinUrlFor(id: string, theme: OmarchyTheme | null, installed: InstalledSkin[]): Promise<string> {
   if (id === "omarchy") return theme ? buildOmarchySkin(theme) : BASE_SKIN_URL;
   if (id === "base") return BASE_SKIN_URL;
+  const original = ORIGINAL_SKINS.find((s) => s.id === id);
+  if (original) return original.url;
   const found = installed.find((s) => s.file === id);
   return found ? fileUrl(found.path) : BASE_SKIN_URL;
 }
@@ -87,6 +90,7 @@ async function main() {
 
   const skinMenuList = () => [
     { url: BASE_SKIN_URL, name: "Classic Winamp (base 2.91)" },
+    ...ORIGINAL_SKINS.map((s) => ({ url: s.url, name: s.name })),
     ...installed.map((s) => ({ url: fileUrl(s.path), name: s.name })),
   ];
 
@@ -125,7 +129,7 @@ async function main() {
     },
     async applySkin(id) {
       try {
-        if (id !== "omarchy" && id !== "base" && !installed.some((s) => s.file === id)) await app.refreshSkins();
+        if (!isBuiltinSkin(id) && !installed.some((s) => s.file === id)) await app.refreshSkins();
         webamp.setSkinFromUrl(await skinUrlFor(id, app.theme, installed));
         app.cfg.skin = id;
         await app.save();

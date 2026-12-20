@@ -86,9 +86,9 @@ select { appearance: none; -webkit-appearance: none; padding-right: 22px; backgr
 .swatches { display: flex; gap: 3px; margin-top: 8px; }
 .swatches span { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--sel); }
 
-.museum { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.museum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .museum-item { background: var(--bg-deep); border: 1px solid var(--sel); border-radius: var(--radius); padding: 4px; cursor: pointer;
-  color: var(--fg); font: inherit; font-size: 11px; display: flex; flex-direction: column; gap: 4px; }
+  color: var(--fg); font: inherit; font-size: 11px; display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow: hidden; }
 .museum-item img { width: 100%; aspect-ratio: 275 / 116; object-fit: cover; object-position: top; image-rendering: pixelated; border-radius: 3px; }
 .museum-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .museum-item:hover { border-color: var(--accent); }

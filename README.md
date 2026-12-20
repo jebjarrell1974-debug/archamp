@@ -12,7 +12,7 @@ recolour itself live when you switch themes.
 | Feature | How it works |
 | --- | --- |
 | Classic Winamp main window, EQ, playlist, Milkdrop-style visuals | [Webamp](https://github.com/captbaritone/webamp) |
-| Any classic Winamp skin (`.wsz`) | Import a file, or browse and one-click install from the **Winamp Skin Museum** (65,000+ skins) |
+| Any classic Winamp skin (`.wsz`) | Import a file, or browse and one-click install from the **Winamp Skin Museum** (100,000+ skins) |
 | **Omarchy Match** skin | Recolours the classic skin from `~/.local/state/omarchy/current/theme/colors.toml` and repaints within ~2 s of `omarchy-theme-set` |
 | Local music | Scans your folders (default `~/Music`, `~/Videos`); mp3, flac, ogg, opus, m4a, wav and more |
 | Local video | Opens in **mpv** in its own window (Hyprland tiles it) |

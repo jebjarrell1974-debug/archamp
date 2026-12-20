@@ -121,7 +121,8 @@ pub fn installed(skins_dir: &Path) -> Vec<InstalledSkin> {
             let name = match stem.rsplit_once('-') {
                 Some((n, tag)) if tag.len() == 8 && tag.chars().all(|c| c.is_ascii_hexdigit()) => n.to_string(),
                 _ => stem,
-            };
+            }
+            .replace('_', " ");
             Some(InstalledSkin { name, file, path: p.to_string_lossy().into_owned() })
         })
         .collect();
@@ -154,7 +155,7 @@ mod tests {
     #[test]
     fn lists_installed_with_clean_names() {
         let d = tempfile::tempdir().unwrap();
-        std::fs::write(d.path().join("Cool Skin-abcdef01.wsz"), b"PK").unwrap();
+        std::fs::write(d.path().join("Cool_Skin-abcdef01.wsz"), b"PK").unwrap();
         std::fs::write(d.path().join("readme.txt"), b"x").unwrap();
         let s = installed(d.path());
         assert_eq!(s.len(), 1);

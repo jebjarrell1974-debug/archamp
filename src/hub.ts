@@ -282,7 +282,7 @@ export function renderHub(root: HTMLElement, app: App) {
         }
       } }, "Import a .wsz file…"));
 
-    const q = h("input.search", { placeholder: "Search the Winamp Skin Museum (65,000+ skins)…", value: museumQuery });
+    const q = h("input.search", { placeholder: "Search the Winamp Skin Museum (100,000+ skins)…", value: museumQuery });
     q.onkeydown = (e) => { if (e.key === "Enter") { museumQuery = q.value; loadMuseum(true); } };
     const grid = h("div.museum");
     for (const s of museumSkins) {

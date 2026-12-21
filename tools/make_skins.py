@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFile
 
 sys.path.insert(0, os.path.dirname(__file__))
 from pixfont import F3, F5, draw_text, text_width
+from skin_art import kyber_hero, panda_hero
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "public", "skins", "base-2.91.wsz")
@@ -139,10 +140,17 @@ def paint_main(th, base_main):
     # corner ticks
     for (x, y) in ((10, 21), (104, 21), (10, 65), (104, 65)):
         d.point((x, y), fill=th["green"])
-    # brand corner: logo with the version tag under it
-    (kc_logo if kyber else panda_logo)(img, 249, 88, th)
-    draw_text(img, 249 + (18 - text_width(th["ver"], F3)) // 2, 107, th["ver"], th["green"] if kyber else th["pink"], F3)
+    # brand corner: the hero graphic in the free space right of repeat
+    img = img.convert("RGBA"); img.alpha_composite(badge(th), (239, 81) if kyber else (238, 81)); img = img.convert("RGB")
     return img
+
+def badge(th, w=34, h=32):
+    """The hero artwork, drawn big and scaled into the bottom-right corner."""
+    if th is KYBER:
+        art = kyber_hero(100, 116, th, cx=50, top=8, rimw=3).crop((6, 2, 94, 85))
+    else:
+        art = panda_hero(100, 116, th, cx=50, cy=58).crop((0, 6, 100, 100))
+    return art.resize((w, h), Image.LANCZOS)
 
 def kc_logo(img, ox, oy, th):
     """18x18 hex badge with KC."""
